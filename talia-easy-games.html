@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#21162c">
+<title>بۆ تالیـا 💗</title>
+<style>
+:root{--ink:#34243a;--plum:#57345e;--berry:#a94e79;--pink:#f28db4;--rose:#ffd5e4;--cream:#fff8ef;--honey:#f6c86f;--lilac:#c6b5ef;--mint:#b7d9c8;--shadow:0 18px 60px #49233b25}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#21162c;color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;touch-action:pan-x pan-y}
+button{font:inherit;cursor:pointer;border:0}#app{height:100dvh;min-height:100%;position:relative;overflow:hidden;background:radial-gradient(circle at 18% 20%,#6e476d 0,transparent 30%),radial-gradient(circle at 85% 85%,#b66e88 0,transparent 32%),linear-gradient(145deg,#24182f,#3e2848 55%,#291d39)}
+#app:before{content:"";position:absolute;inset:0;opacity:.17;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:24px 24px}
+.screen{position:absolute;inset:0;display:none;z-index:1;padding:clamp(14px,3vw,30px);overflow:hidden}.screen.active{display:flex}
+.center{align-items:center;justify-content:center}.glass{background:linear-gradient(145deg,#fffdf5ed,#fff4f0e8);border:1px solid #fff9;border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.welcome-card{width:min(680px,96vw);padding:clamp(24px,5vw,48px);text-align:center;position:relative;overflow:hidden}
+.welcome-card:before,.letter-card:before{content:"";position:absolute;inset:9px;border:1px dashed #d99ab5;border-radius:22px;pointer-events:none}
+.flower{font-size:clamp(38px,8vw,70px);filter:drop-shadow(0 7px 8px #9b477c33);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(5deg)}}
+.kicker{font-size:11px;letter-spacing:.18em;color:#a65b82;font-weight:900;margin:12px 0}
+h1{font-size:clamp(32px,7vw,60px);line-height:1.22;color:#60365c;margin:8px 0 12px;font-weight:900}
+.subtitle{color:#775c75;line-height:1.9;font-size:clamp(13px,2vw,16px);max-width:490px;margin:0 auto 22px}
+.primary,.soft,.tiny{border-radius:999px;padding:13px 25px;font-weight:900;transition:transform .18s,box-shadow .18s}
+.primary{color:white;background:linear-gradient(120deg,#b34f83,#e58aa9);box-shadow:0 9px 22px #b34f8345}
+.primary:active,.soft:active{transform:scale(.97)}
+.soft{color:#794669;background:#f9e5ed;border:1px solid #efc5d6}
+.tiny{padding:9px 15px;font-size:12px;color:#794669;background:#f9e5ed}
+.progress-wrap{width:min(540px,92vw);margin:0 auto 18px;text-align:right}
+.progress-label{display:flex;justify-content:space-between;color:#fbeaf2;font-size:12px;font-weight:800;margin-bottom:8px}
+.progress-track{height:9px;background:#ffffff2a;border:1px solid #ffffff36;border-radius:99px;overflow:hidden;direction:ltr}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f7c66f,#f28db4);border-radius:99px;transition:width .5s}
+.game-layout{width:min(1000px,100%);height:100%;max-height:850px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.game-top{display:flex;justify-content:space-between;align-items:center;color:#fff4f8;gap:10px;flex-wrap:wrap}
+.game-title{font-size:clamp(17px,3vw,24px);font-weight:900}
+.game-sub{font-size:11px;color:#f8dbe7}
+.hud{display:flex;gap:8px;align-items:center}
+.hud-chip{background:#fff2;border:1px solid #fff4;color:#fff;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:800}
+.canvas-shell{position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;border:1px solid #fff7;box-shadow:0 20px 60px #120c1c66;background:#fdf2e8}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.canvas-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#39233bd9;color:#fff7ed;border-radius:99px;padding:7px 14px;font-size:11px;white-space:nowrap;pointer-events:none}
+.controls-row{display:flex;justify-content:center;gap:10px;align-items:center;min-height:48px}
+.control-btn{min-width:90px;padding:10px 16px;border-radius:99px;color:#fff;background:#ffffff24;border:1px solid #ffffff55;font-weight:800}
+.control-btn.active{background:#e78db1}
+.intermission-card{width:min(520px,95vw);padding:32px;text-align:center}
+.intermission-card .big{font-size:54px}
+.intermission-card h2{color:#60365c;font-size:28px;margin:8px 0}
+.intermission-card p{color:#795f76;line-height:1.9}
+.question-card{width:min(600px,96vw);padding:clamp(22px,5vw,42px);text-align:center;position:relative}
+.question-card h2{font-size:clamp(26px,6vw,43px);color:#743c69;margin:8px 0 22px}
+.choice-row{display:flex;justify-content:center;gap:14px;min-height:54px;position:relative}
+#noBtn{position:relative;transition:left .12s,top .12s}
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.letter-card{width:min(720px,96vw);height:min(680px,94%);padding:clamp(24px,5vw,48px);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.letter-card:after{content:"";position:absolute;inset:17px;border:1px solid #edc5d2;border-radius:18px;pointer-events:none}
+.letter-top{font-size:11px;letter-spacing:.16em;color:#a45a7f;font-weight:900}
+.letter-count{color:#ad7994;font-size:12px;margin:9px 0}
+.letter-title{font-size:clamp(23px,5vw,36px);color:#6d3b66;margin:12px 0}
+.letter-body{font-size:clamp(15px,2.7vw,20px);line-height:2.15;color:#644d62;max-width:540px;margin:auto;white-space:pre-line}
+.letter-nav{display:flex;gap:10px;margin-top:20px;z-index:2}
+.letter-heart{font-size:34px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.final-heart{font-size:58px;border-radius:50%;width:104px;height:104px;background:#ffe2ec;box-shadow:0 0 0 10px #ffe2ec66,0 0 45px #e77da877;display:grid;place-items:center;margin:20px auto;animation:pulse 1.5s infinite}
+.hidden{display:none!important}
+@media(max-width:600px){.screen{padding:12px}.game-layout{gap:9px}.game-top{align-items:flex-start}.game-sub{max-width:210px}.canvas-shell{border-radius:18px}.canvas-hint{font-size:10px}.controls-row{min-height:42px}.control-btn{min-width:82px;padding:9px 12px}.welcome-card{padding:26px 20px}.letter-card{padding:26px 20px}.letter-card:before{inset:8px}.letter-body{line-height:1.9}}
+</style>
+</head>
+<body>
+<div id="app">
+ <section id="welcome" class="screen active center">
+  <div class="welcome-card glass">
+   <div class="flower">🌸💗🌼</div><div class="kicker">یەک گەشتێکی بچووک، پڕ لە هەست</div>
+   <h1>بۆ تالیـا</h1>
+   <p class="subtitle">پێنج یاریی جیاوازت چاوەڕێ دەکەن. هەر یارییەک دڵێک لە ڕێگادا دەدۆزێتەوە؛ بەڵام نهێنییە سەرەکییەکە تا کۆتایی دەشاردرێتەوە. 💞</p>
+   <button class="primary" id="startBtn">با دەست پێ بکەین ✨</button>
+  </div>
+ </section>
+ <section id="game" class="screen">
+  <div class="game-layout">
+   <div class="progress-wrap"><div class="progress-label"><span id="levelLabel">یاریی ١ لە ٥</span><span id="progressText">٠٪</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+   <div class="game-top"><div><div class="game-title" id="gameTitle"></div><div class="game-sub" id="gameSub"></div></div><div class="hud"><div class="hud-chip" id="goalChip">💗 ٠ / ١٠٠</div><div class="hud-chip" id="scoreChip">⭐ ٠</div></div></div>
+   <div class="canvas-shell"><canvas id="gameCanvas"></canvas><div class="canvas-hint" id="hint"></div></div>
+   <div class="controls-row" id="controls"></div>
+  </div>
+ </section>
+ <section id="between" class="screen center">
+  <div class="intermission-card glass"><div class="big" id="betweenIcon">🌷</div><div class="kicker">ئاستەکە تەواو بوو</div><h2 id="betweenTitle">زۆر باشە!</h2><p id="betweenText">یەک هەنگاوی تر بۆ نهێنییەکە.</p><button class="primary" id="nextBtn">بەردەوام بە ✨</button></div>
+ </section>
+ <section id="question" class="screen center">
+  <div class="question-card glass"><div class="flower">💐</div><div class="kicker">پرسیارێکی تایبەت بۆ تۆ</div><h2>«دەبیت بە خۆشەویستم تالیا؟»</h2><div class="choice-row"><button class="primary" id="yesBtn">بەڵێ 💗</button><button class="soft" id="noBtn">نەخێر</button></div></div>
+ </section>
+ <section id="letters" class="screen center">
+  <div class="letter-card glass">
+   <div class="letter-top">✦ نامەکانی ئەحمەد بۆ تالیـا ✦</div><div class="letter-heart">💌</div>
+   <div class="letter-count" id="letterCount">نامەی ١ لە ٧</div><h2 class="letter-title" id="letterTitle"></h2>
+   <div class="letter-body" id="letterBody"></div>
+   <div class="letter-nav"><button class="soft" id="prevLetter">پێشوو</button><button class="primary" id="nextLetter">دواتر 💗</button></div>
+  </div>
+ </section>
+ <section id="ending" class="screen center">
+  <div class="welcome-card glass"><div class="flower">🌷✨🌷</div><div class="kicker">لە دڵەوە</div><h1 style="font-size:clamp(27px,6vw,48px)">تالیا خۆشم دەوێیت</h1><p class="subtitle">داوای لێبوردن ئەکەم، ئەگەر ئەم وێبسایتەم دروست کردووە و هەندێک شت بە دڵت نەبووبێت. مەبەستم تەنها ئەوە بووە کە پێکەنینێک بخەمە سەر لێوت.</p><div class="final-heart" id="finalHeart">💗</div><button class="primary" id="heartBtn">دڵێکی کۆتایی بۆ تۆ 💞</button></div>
+ </section>
+ <div class="celebrate" id="celebrate"></div>
+</div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
+const screens=['welcome','game','between','question','letters','ending'];
+const titles=['غەڵتان و دڵەکان','بارانی دڵ','تیرەکانی دڵ','فڕێدەری بەردەکان','هەلیکۆپتەری خۆشەویستی'];
+const subtitles=['بەسەر دڕکەکاندا باز بدە و ١٠٠ دڵ کۆبکەرەوە.','سەبەتەکە بجوڵێنە و ١٥ دڵ بگرە؛ لە دڵی شکاو خۆت بپارێزە.','١٠ تیر بە ڕێکەوە دابنێ، بەبێ لێکدان لەگەڵ تیرەکانی پێشوو.','بە فلاخەنەکە بەردەکان فڕێبدە و بورجەکە بڕووخێنە.','لە نێوان بۆڕییەکاندا بفڕە و دڵەکان کۆبکەرەوە.'];
+const goals=[5,5,5,3,3],icons=['💎','💗','🏹','🏰','🚁'];
+let level=0,game=null,raf=0,last=0,elapsed=0,score=0,complete=false,paused=false,scale=1,W=800,H=500,keys={left:false,right:false,down:false},pointer=null,audio=null;
+const letters=[
+ ['یەکەم هەنگاو','تالیا، هەندێک کەس بەبێ ئەوەی بزانن، ڕۆژێک لە ڕۆژەکان دەبنە هۆی جوانتر بوونی ژیان. تۆش لەو کەسانەیت. بوونی تۆ واتایەکی تایبەت بە هەندێک سات دەدات.'],
+ ['پێکەنینت','پێکەنینت وەک تیشکی خۆرە لە بەیانییەکی ئارامدا؛ شتێکی سادەیە، بەڵام دەتوانێت دڵێک ڕووناک بکاتەوە. هیوادارم هەمیشە هۆی پێکەنینت زۆر بێت.'],
+ ['بەهای تۆ','دەمەوێت بزانیت کە بەهاداریت، نەک تەنها بۆ ئەو شتانەی دەیکەیت، بەڵکو بۆ ئەو کەسەی کە هەیت. پێویست ناکات هەمیشە تەواو بیت بۆ ئەوەی خۆشەویست بیت.'],
+ ['وشەی نەگوتراو','هەندێک هەست بە وشەی زۆر ناگوترێن. جارێک بە بیرکردنەوەیەکی بچووک، جارێک بە نیگایەک، جارێکیش بە ئارەزووی ئەوەی کە ڕۆژەکەت باش بێت.'],
+ ['بۆ سبەینێ','هیوادارم ڕۆژەکانی داهاتووت پڕبن لە ئارامی، سەرکەوتن و ئەو شتانەی دڵت پێیان خۆشە. ئەگەر ڕێگاکە درێژیش بێت، هیوادارم هەمیشە هیوایەک لە پێشت بێت.'],
+ ['ڕاستگۆیی','من ناتوانم بەڵێنی ڕۆژانی بێ کێشە بدەم، بەڵام دەتوانم بە ڕاستگۆیی بڵێم کە هەستەکانم گرنگن و دەمەوێت بە ڕێز و میهرەبانی مامەڵەت لەگەڵ بکەم.'],
+ ['نامەی کۆتایی','تالیا، خۆشم دەوێیت. داوای لێبوردن ئەکەم ئەگەر ئەم وێبسایتەم دروست کردووە و هەندێک شت بە دڵت نەبووبێت. ئەم هەموو یاری و دڵانە تەنها بۆ ئەوە بوون کە بڵێم: تۆ لام گرنگیت.']
+];
+function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id))}
+function safeLoad(){try{let n=Number(localStorage.getItem('talia-progress'));return Number.isInteger(n)&&n>=0&&n<=5?n:0}catch(e){return 0}}
+function safeSave(){try{localStorage.setItem('talia-progress',String(Math.min(5,level)))}catch(e){}}
+function safeSaveProgress(){try{localStorage.setItem('talia-progress',String(Math.min(5,level+1)))}catch(e){}}
+function resize(){let r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;let d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;if(game&&game.resize)game.resize()}
+window.addEventListener('resize',resize);
+function sound(freq=550,dur=.08,type='sine'){try{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function heart(x,y,s,color='#e978a7'){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.beginPath();ctx.moveTo(0,.35);ctx.bezierCurveTo(-.9,-.2,-.55,-.85,0,-.45);ctx.bezierCurveTo(.55,-.85,.9,-.2,0,.35);ctx.fillStyle=color;ctx.fill();ctx.restore()}
+function flower(x,y,r){for(let i=0;i<6;i++){let a=i*Math.PI/3;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,r*.35,r*.55,a,0,Math.PI*2);ctx.fillStyle=i%2?'#f8b7c9':'#fff0c9';ctx.fill()}ctx.beginPath();ctx.arc(x,y,r*.25,0,7);ctx.fillStyle='#e9ad54';ctx.fill()}
+function background(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff8ef');g.addColorStop(1,'#f7dce8');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let i=0;i<8;i++){let x=(i*137+35)%W,y=(i*79+28)%H;ctx.globalAlpha=.38;flower(x,y,11+(i%3)*3)}ctx.globalAlpha=1}
+function startLevel(n){cancelAnimationFrame(raf);level=n;safeSave();complete=false;paused=false;elapsed=0;score=0;last=performance.now();keys={left:false,right:false,down:false};show('game');$('gameTitle').textContent=titles[n];$('gameSub').textContent=subtitles[n];$('goalChip').textContent='💗 ٠ / '+goals[n];$('scoreChip').textContent='⭐ ٠';$('hint').textContent=['کلیک/تاچ بکە بۆ بازدان','سەبەتەکە بە پەنجە بجوڵێنە','تاچ بکە بۆ ناردنی تیر','تاچ و ڕاکێشان، پاشان ئازادکردن','تاچ بکە بۆ بەرزبوونەوە'][n];$('controls').innerHTML=n===0?'<button class="control-btn" id="jumpBtn">بازدان ⤴</button>':n===1?'<span class="game-sub">پەنجەکەت لەسەر شاشە بجوڵێنە</span>':n===2?'<button class="control-btn" id="shootBtn">تیر بنێرە 🏹</button>':n===3?'<span class="game-sub">بەردەکە ڕابکێشە و ئازادی بکە</span>':'<button class="control-btn" id="flapBtn">فڕین ⤴</button>';
+ resize();game=[new DashGame(),new RainGame(),new ArrowGame(),new SiegeGame(),new HeliGame()][n];bindLevelButtons();raf=requestAnimationFrame(loop)}
+function bindLevelButtons(){let j=$('jumpBtn'),s=$('shootBtn'),f=$('flapBtn');if(j)j.onclick=()=>game.jump();if(s)s.onclick=()=>game.shoot();if(f)f.onclick=()=>game.flap()}
+function updateHud(count){$('goalChip').textContent='💗 '+Math.min(count,goals[level])+' / '+goals[level];$('scoreChip').textContent='⭐ '+score}
+function finish(){if(complete)return;complete=true;sound(740,.2,'triangle');burst();safeSaveProgress();setTimeout(()=>{if(level<4){$('betweenIcon').textContent=icons[level];$('betweenTitle').textContent=['دڵەکانت کۆکردەوە!','بارانەکە بردیتەوە!','تیرەکانت تەواو بوون!','بورجەکەت ڕووخاند!','گەشتەکەت تەواو بوو!'][level];$('betweenText').textContent='یاریی '+(level+1)+' لە ٥ تەواو بوو. هەنگاوێکی تر ماوە بۆ گەیشتن بە کۆتایی.';show('between')}else{level=5;safeSave();fireworks();show('question')}},550)}
+function fail(){if(complete)return;sound(180,.15,'sawtooth');let old=game;cancelAnimationFrame(raf);game=null;setTimeout(()=>{if(!game&&$('game').classList.contains('active')){startLevel(level);toastRetry()}},520)}
+function toastRetry(){let t=document.createElement('div');t.textContent='دووبارە هەوڵ بدەوە 💗';t.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#56304f;color:white;padding:12px 20px;border-radius:99px;z-index:5;font-weight:800';$('game').appendChild(t);setTimeout(()=>t.remove(),1000)}
+function loop(now){if(!game||complete)return;let current=game;let dt=Math.min((now-last)/1000,.035);last=now;elapsed+=dt;current.update(dt);if(game===current)current.draw();if(game===current&&!complete)raf=requestAnimationFrame(loop)}
+function burst(){let box=$('celebrate');box.innerHTML='';for(let i=0;i<34;i++){let e=document.createElement('i');e.textContent=['💗','🌸','✨','🌼'][i%4];e.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*80}%;font-style:normal;font-size:${15+Math.random()*22}px;animation:fall ${1.1+Math.random()*1.6}s ease-out forwards`;box.appendChild(e)}setTimeout(()=>box.innerHTML='',2600)}
+const style=document.createElement('style');style.textContent='@keyframes fall{0%{transform:translateY(-20px) scale(.5) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(110vh) scale(1.2) rotate(240deg);opacity:0}}';document.head.appendChild(style);
+function fireworks(){burst();setTimeout(burst,700);setTimeout(burst,1400)}
+function toastRetryUnused(){}
+class DashGame{
+ constructor(){this.x=.18*W;this.y=0;this.vy=0;this.ground=H*.78;this.ob=[];this.hearts=[];this.count=0;this.t=0;this.speed=260;this.spawn=0;this.dead=false;this.jumpLock=false}
+ resize(){this.ground=H*.78;this.y=Math.min(this.y||this.ground-34,this.ground-34)}
+ jump(){if(this.y>=this.ground-35){this.vy=-620;sound(460,.07)}}
+ update(dt){this.t+=dt;this.speed=145+Math.min(45,this.t*2);this.vy+=1500*dt;this.y+=this.vy*dt;if(this.y>this.ground-34){this.y=this.ground-34;this.vy=0}
+ this.spawn-=dt;if(this.spawn<=0){let x=W+30;this.ob.push({x,w:25+Math.random()*18,h:28+Math.random()*22});this.hearts.push({x:x+85,y:this.ground-65-Math.random()*75,got:false});this.spawn=Math.max(1.25,1.8-this.t*.003)}
+ this.ob.forEach(o=>o.x-=this.speed*dt);this.hearts.forEach(h=>{h.x-=this.speed*dt;if(!h.got&&Math.abs(h.x-(this.x+16))<25&&Math.abs(h.y-(this.y+16))<27){h.got=true;this.count++;score+=10;sound(700,.06,'triangle');if(this.count>=goals[0])finish()}});
+ for(let o of this.ob){if(this.x+20>o.x&&this.x+12<o.x+o.w&&this.y+24>this.ground-o.h){fail();return}}
+ this.ob=this.ob.filter(o=>o.x>-70);this.hearts=this.hearts.filter(h=>h.x>-40);updateHud(this.count)}
+ draw(){background();ctx.fillStyle='#d8b5a5';ctx.fillRect(0,this.ground,W,H-this.ground);ctx.fillStyle='#9a6e83';for(let x=0;x<W;x+=34)ctx.fillRect(x,this.ground+9,18,3);this.ob.forEach(o=>{ctx.fillStyle='#8c5279';ctx.beginPath();ctx.moveTo(o.x,this.ground);ctx.lineTo(o.x+o.w/2,this.ground-o.h);ctx.lineTo(o.x+o.w,this.ground);ctx.fill()});this.hearts.forEach(h=>{if(!h.got)heart(h.x,h.y,17)});rounded(this.x,this.y,32,32,7,'#e98ab1','#a94e79');ctx.fillStyle='#fff';ctx.fillRect(this.x+8,this.y+9,5,5);ctx.fillRect(this.x+20,this.y+9,5,5);flower(W-42,42,15)}
+}
+class RainGame{
+ constructor(){this.basket={x:W/2,y:H*.84,w:90};this.items=[];this.count=0;this.t=0;this.spawn=0;this.x=this.basket.x}
+ update(dt){this.t+=dt;let speed=95+this.t*1.5;if(pointer!==null)this.x=pointer;else this.x+=(keys.left?-1:keys.right?1:0)*260*dt;this.basket.x=Math.max(45,Math.min(W-45,this.x));this.spawn-=dt;if(this.spawn<=0){this.items.push({x:25+Math.random()*(W-50),y:-20,bad:Math.random()<.10,r:14,v:speed+Math.random()*60});this.spawn=Math.max(.65,1.05-this.t*.002)}
+ for(let o of this.items){o.y+=o.v*dt;if(o.y>this.basket.y-12&&o.y<this.basket.y+30&&Math.abs(o.x-this.basket.x)<52){o.hit=true;if(o.bad){o.hit=true}else{this.count++;score+=20;sound(720,.07);if(this.count>=goals[1])finish()}}}
+ this.items=this.items.filter(o=>!o.hit&&o.y<H+30);updateHud(this.count)}
+ draw(){background();ctx.fillStyle='#d7b8a8';ctx.fillRect(0,H*.91,W,H*.09);this.items.forEach(o=>{if(o.bad){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(Math.PI/4);rounded(-10,-10,20,20,3,'#82627f');ctx.restore()}else heart(o.x,o.y,17)});ctx.save();ctx.translate(this.basket.x,this.basket.y);ctx.fillStyle='#c58a50';ctx.beginPath();ctx.moveTo(-45,0);ctx.lineTo(45,0);ctx.lineTo(34,35);ctx.lineTo(-34,35);ctx.closePath();ctx.fill();ctx.strokeStyle='#8b5b3b';ctx.lineWidth=5;ctx.stroke();ctx.restore();flower(45,45,15)}
+}
+class ArrowGame{
+ constructor(){this.rot=-Math.PI/2;this.arrows=[];this.count=0;this.speed=.65;this.targetR=38;this.t=0;this.cool=0}
+ shoot(){if(this.cool>0)return;let a=this.rot;for(let q of this.arrows){let d=Math.abs(Math.atan2(Math.sin(a-q.a),Math.cos(a-q.a)));if(d<.12){return}}this.arrows.push({a});this.count++;score+=30;this.cool=.22;sound(520,.05,'triangle');if(this.count>=goals[2])finish()}
+ update(dt){this.t+=dt;this.rot+=dt*(this.speed+this.t*.035);this.cool=Math.max(0,this.cool-dt);updateHud(this.count)}
+ draw(){background();let cx=W/2,cy=H*.49,r=Math.min(65,W*.14);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle='#e98db1';ctx.fill();ctx.strokeStyle='#a94e79';ctx.lineWidth=5;ctx.stroke();heart(cx,cy,25,'#fff3f6');this.arrows.forEach(q=>{let a=q.a;let x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI/2);ctx.fillStyle='#76516f';ctx.fillRect(-3,-75,6,75);ctx.beginPath();ctx.moveTo(0,-85);ctx.lineTo(-8,-70);ctx.lineTo(8,-70);ctx.fillStyle='#d6a14e';ctx.fill();ctx.restore()});ctx.save();ctx.translate(cx,cy);ctx.rotate(this.rot);ctx.strokeStyle='#d6a14e';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,-r-60);ctx.lineTo(0,-r-6);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-r-68);ctx.lineTo(-8,-r-52);ctx.lineTo(8,-r-52);ctx.closePath();ctx.fillStyle='#8a5c78';ctx.fill();ctx.restore();ctx.fillStyle='#9b6683';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText('١٠ تیر بە ڕێکەوە',cx,H*.86)}
+}
+class SiegeGame{
+ constructor(){this.blocks=[];this.projectiles=[];this.count=0;this.drag=null;this.start=null;this.gravity=900;this.build();this.shots=0}
+ build(){let baseX=W*.66,baseY=H*.78,bw=Math.min(42,W*.08),bh=35;for(let row=0;row<3;row++){for(let col=0;col<3-row%2;col++){let x=baseX+(col-(2-row%2)/2)*bw;this.blocks.push({x,y:baseY-(row+1)*bh,w:bw-3,h:bh-3,vx:0,vy:0,rot:0,vr:0,static:true})}}this.sling={x:W*.19,y:H*.64};}
+ resize(){if(!this.blocks.length)this.build()}
+ update(dt){for(let b of this.blocks){if(!b.static){b.vy+=this.gravity*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vr*dt;if(b.y+b.h>H*.82){b.y=H*.82-b.h;b.vy*=-.22;b.vx*=.75;b.vr*=.7}if(b.x>W+80||b.x<-80)b.dead=true}}
+ for(let p of this.projectiles){p.vy+=this.gravity*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;for(let b of this.blocks){if(b.static&&Math.abs(p.x-(b.x+b.w/2))<b.w*.7&&Math.abs(p.y-(b.y+b.h/2))<b.h*.8){b.static=false;b.vx=p.vx*.35+(Math.random()-.5)*80;b.vy=-Math.abs(p.vy)*.25-100;b.vr=(Math.random()-.5)*5;score+=20;this.count++;sound(260,.08,'square')}}p.life-=dt}
+ this.projectiles=this.projectiles.filter(p=>p.life>0&&p.x<W+40&&p.y<H+40);this.blocks=this.blocks.filter(b=>!b.dead);if(this.count>=goals[3]||this.blocks.filter(b=>b.static).length===0){finish();return}updateHud(this.count)}
+ draw(){background();ctx.fillStyle='#d2b49e';ctx.fillRect(0,H*.82,W,H*.18);ctx.fillStyle='#8e647c';ctx.fillRect(this.sling.x-8,this.sling.y,16,H*.82-this.sling.y);ctx.strokeStyle='#a06a83';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(this.sling.x-12,this.sling.y+15);ctx.lineTo(this.sling.x-12,this.sling.y-38);ctx.moveTo(this.sling.x+12,this.sling.y+15);ctx.lineTo(this.sling.x+12,this.sling.y-38);ctx.stroke();this.blocks.forEach(b=>{ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h/2);ctx.rotate(b.rot);rounded(-b.w/2,-b.h/2,b.w,b.h,5,'#d8a66d','#a87953');ctx.restore()});this.projectiles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,13,0,7);ctx.fillStyle='#9b6d7e';ctx.fill();heart(p.x,p.y-1,.5,'#fff')});if(this.drag){ctx.strokeStyle='#9b6683';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(this.sling.x,this.sling.y);ctx.lineTo(this.drag.x,this.drag.y);ctx.stroke();ctx.beginPath();ctx.arc(this.drag.x,this.drag.y,13,0,7);ctx.fillStyle='#9b6d7e';ctx.fill()}}
+ pointerDown(x,y){if(x<W*.45&&y>H*.35){this.drag={x,y};this.start={x,y}}}
+ pointerMove(x,y){if(this.drag){this.drag.x=x;this.drag.y=y}}
+ pointerUp(){if(this.drag){let dx=this.sling.x-this.drag.x,dy=this.sling.y-this.drag.y;this.projectiles.push({x:this.sling.x,y:this.sling.y,vx:dx*5.2,vy:dy*5.2,life:2.6});this.drag=null;this.start=null;sound(330,.1)}}
+}
+class HeliGame{
+ constructor(){this.y=H*.48;this.v=0;this.pipes=[];this.hearts=[];this.count=0;this.t=0;this.spawn=0;this.distance=0}
+ flap(){this.v=-360;sound(480,.06)}
+ update(dt){this.t+=dt;this.v+=850*dt;this.y+=this.v*dt;this.distance+=dt*(150+this.t*3);let gap=Math.max(112,235-this.t*1.0);this.spawn-=dt;if(this.spawn<=0){let center=H*.48+(Math.random()-.5)*H*.28;this.pipes.push({x:W+35,center,gap,passed:false});this.hearts.push({x:W+90,y:center});this.spawn=1.5}
+ let speed=125+this.t*1.5;this.pipes.forEach(p=>{p.x-=speed*dt;if(!p.passed&&p.x<.2*W){p.passed=true;score+=50}if(p.x>W*.12-22&&p.x<W*.12+26&&(this.y< p.center-p.gap/2||this.y>p.center+p.gap/2))fail()});
+ this.hearts.forEach(h=>{h.x-=speed*dt;if(!h.got&&Math.abs(h.x-W*.12)<24&&Math.abs(h.y-this.y)<28){h.got=true;this.count++;score+=25;sound(760,.07);if(this.count>=goals[4])finish()}});
+ this.pipes=this.pipes.filter(p=>p.x>-90);this.hearts=this.hearts.filter(h=>!h.got&&h.x>-30);if(this.y<0||this.y>H)fail();updateHud(this.count)}
+ draw(){background();ctx.fillStyle='#d5c5aa';ctx.fillRect(0,H*.88,W,H*.12);this.pipes.forEach(p=>{let top=p.center-p.gap/2,bottom=p.center+p.gap/2;rounded(p.x-22,0,44,top,8,'#88b99b','#568c79');rounded(p.x-22,bottom,44,H-bottom,8,'#88b99b','#568c79');rounded(p.x-27,top-12,54,14,5,'#5c9b7e');rounded(p.x-27,bottom-2,54,14,5,'#5c9b7e')});this.hearts.forEach(h=>heart(h.x,h.y,14));ctx.save();ctx.translate(W*.12,this.y);ctx.rotate(Math.max(-.35,Math.min(.5,this.v*.001)));ctx.fillStyle='#e8a04d';ctx.beginPath();ctx.ellipse(0,0,24,15,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(8,-4,6,0,7);ctx.fill();ctx.fillStyle='#513b58';ctx.beginPath();ctx.arc(10,-4,2.5,0,7);ctx.fill();ctx.strokeStyle='#79536e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,-16);ctx.lineTo(12,-16);ctx.stroke();ctx.restore()}
+}
+function pointerPos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();let p=pointerPos(e);pointer=p.x;if(game instanceof SiegeGame)game.pointerDown(p.x,p.y);else if(game instanceof DashGame)game.jump();else if(game instanceof ArrowGame)game.shoot();else if(game instanceof HeliGame)game.flap();canvas.setPointerCapture?.(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{let p=pointerPos(e);if(e.buttons||e.pointerType==='touch'){pointer=p.x;if(game instanceof SiegeGame)game.pointerMove(p.x,p.y)}});
+canvas.addEventListener('pointerup',()=>{pointer=null;if(game instanceof SiegeGame)game.pointerUp()});canvas.addEventListener('pointercancel',()=>{pointer=null;if(game instanceof SiegeGame)game.pointerUp()});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();if(game instanceof DashGame)game.jump();if(game instanceof HeliGame)game.flap();if(game instanceof ArrowGame)game.shoot()}});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false});
+$('startBtn').textContent=safeLoad()>0&&safeLoad()<5?'بەردەوام بە 💗':'با دەست پێ بکەین ✨';
+$('startBtn').onclick=()=>{let saved=safeLoad();if(saved>=5){show('question');return}startLevel(saved)};
+$('nextBtn').onclick=()=>startLevel(level+1);
+$('yesBtn').onclick=()=>{sound(880,.3,'triangle');fireworks();show('letters');letterIndex=0;renderLetter()};
+const no=$('noBtn');function dodge(){let p=$('question').getBoundingClientRect(),b=no.getBoundingClientRect();let maxX=Math.max(0,p.width-b.width-36),maxY=Math.max(0,p.height-b.height-36);no.style.position='absolute';no.style.left=(12+Math.random()*maxX)+'px';no.style.top=(Math.max(20,Math.random()*maxY))+'px';no.style.transform='';}no.addEventListener('pointerenter',dodge);no.addEventListener('pointerdown',e=>{e.preventDefault();dodge()});no.addEventListener('click',dodge);
+let letterIndex=0;function renderLetter(){let a=letters[letterIndex];$('letterCount').textContent='نامەی '+(letterIndex+1)+' لە '+letters.length;$('letterTitle').textContent=a[0];$('letterBody').textContent=a[1];$('prevLetter').classList.toggle('hidden',letterIndex===0);$('nextLetter').textContent=letterIndex===letters.length-1?'نامەی کۆتایی 💗':'دواتر 💗'}
+$('prevLetter').onclick=()=>{letterIndex=Math.max(0,letterIndex-1);renderLetter()};$('nextLetter').onclick=()=>{if(letterIndex<letters.length-1){letterIndex++;renderLetter()}else show('ending')};
+$('heartBtn').onclick=()=>{fireworks();$('finalHeart').textContent='💖';sound(880,.4,'sine')};
+})();
+</script>
+</body>
+</html>
